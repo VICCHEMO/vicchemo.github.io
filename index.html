@@ -22,29 +22,36 @@
             labCard: '#111827',
             labBorder: '#1E293B',
             cyanGlow: '#38BDF8',
-            amberGlow: '#F59E0B',
-            redGlow: '#EF4444',
           }
         }
       }
     }
   </script>
   <style>
-    /* Estilos personalizados para sliders táctiles y estética de laboratorio */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
     body {
       background-color: #0B1120;
       color: #F8FAFC;
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
     }
 
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      width: 100%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
       height: 8px;
-      background: #1E293B;
       border-radius: 999px;
-      outline: none;
+      background: #1E293B;
+      border: 1px solid #334155;
     }
 
     input[type="range"]::-webkit-slider-thumb {
@@ -54,22 +61,43 @@
       height: 22px;
       border-radius: 50%;
       background: #38BDF8;
-      cursor: pointer;
       border: 3px solid #0B1120;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+      margin-top: -8px;
       transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
-    input[type="range"]::-webkit-slider-thumb:active {
+    input[type="range"]:active::-webkit-slider-thumb {
       transform: scale(1.18);
     }
 
-    /* Animación suave entre pestañas */
-    .tab-panel {
-      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #1E293B;
+      border: 1px solid #334155;
     }
 
-    @keyframes fadeSlideIn {
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #38BDF8;
+      border: 3px solid #0B1120;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+
+    .glass-card {
+      background: rgba(17, 24, 39, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+
+    .tab-panel {
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+
+    @keyframes fadeSlideUp {
       from {
         opacity: 0;
         transform: translateY(8px);
@@ -80,929 +108,725 @@
       }
     }
 
-    /* Efecto cristal sutil en tarjetas */
-    .glass-card {
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
-      border: 1px solid rgba(51, 65, 85, 0.55);
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200 pb-24">
+<body class="min-h-screen pb-24 selection:bg-sky-500/30 selection:text-sky-200">
 
-  <!-- Encabezado Superior Compacto -->
-  <header class="sticky top-0 z-30 bg-[#0B1120]/90 backdrop-blur-md border-b border-slate-800/80 px-4 py-3">
-    <div class="max-w-xl mx-auto flex items-center justify-between">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0B1120]/90 backdrop-blur-md">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 shadow-inner">
-          <!-- Icono de flujo -->
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
-            <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
-            <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8c3 0 4-2 7-2s4 2 7 2 4-2 4-2M3 12c3 0 4-2 7-2s4 2 7 2 4-2 4-2M3 16c3 0 4-2 7-2s4 2 7 2 4-2 4-2"/>
           </svg>
         </div>
         <div>
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400 block leading-none">Lab Digital · Fluidos</span>
-          <h1 class="text-sm sm:text-base font-bold text-slate-100 leading-tight mt-0.5">Número de Reynolds</h1>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400 block leading-none">Mecánica de Fluidos</span>
+          <h1 class="text-base font-bold text-slate-100 leading-tight mt-0.5">Número de Reynolds</h1>
         </div>
       </div>
 
-      <!-- Indicador rápido en vivo en el header -->
-      <div id="headerBadge" class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-sky-500/15 text-sky-400 border border-sky-400/30 transition-colors duration-300">
-        Re: 2,380
-      </div>
+      <span id="headerBadge" class="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-sky-500/15 text-sky-400 border border-sky-400/30 transition-colors duration-300">
+        LAMINAR
+      </span>
     </div>
   </header>
 
-  <!-- Contenedor Principal (Mobile-First) -->
-  <main class="flex-1 w-full max-w-xl mx-auto px-4 pt-4 space-y-4">
+  <!-- Main Content Container -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
 
-    <!-- ========================================================= -->
-    <!-- PESTAÑA 1: SIMULADOR INTERACTIVO                          -->
-    <!-- ========================================================= -->
+    <!-- ==================== PÁGINA 1: SIMULADOR ==================== -->
     <section id="tab-simulador" class="tab-panel space-y-4">
 
-      <!-- Título Llamativo -->
-      <div class="text-center space-y-1 pt-1">
-        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-white via-sky-200 to-sky-400 bg-clip-text text-transparent">
-          ¡Calcula tu propio Número de Reynolds!
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-400">
-          Ajusta la temperatura y el caudal para observar el trazo de tinta en tiempo real.
-        </p>
-      </div>
-
-      <!-- Tarjeta del Visor / Canvas de Tubería -->
-      <div class="glass-card rounded-2xl p-3.5 space-y-3">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-medium text-slate-300 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Cámara de Visualización (Agua + Tinta)
-          </span>
-          <span id="regimePill" class="px-2.5 py-0.5 rounded-full font-bold text-[11px] uppercase tracking-wide bg-amber-500/20 text-amber-400 border border-amber-500/40">
-            Transición
-          </span>
-        </div>
-
-        <!-- Contenedor Responsivo del Canvas -->
-        <div id="canvasWrapper" class="relative w-full h-44 sm:h-52 rounded-xl overflow-hidden bg-[#060B16] border border-slate-700/80 shadow-inner">
-          <canvas id="flowCanvas" class="block w-full h-full"></canvas>
-          <!-- Etiquetas superpuestas discretas -->
-          <div class="absolute top-2 left-2.5 text-[10px] font-mono text-slate-400/90 bg-slate-900/75 px-2 py-0.5 rounded-md border border-slate-800">
-            Inyector de tinta
+      <!-- Banner Título Interactivo -->
+      <div class="glass-card rounded-2xl p-4 relative overflow-hidden">
+        <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-sky-500/10 blur-2xl pointer-events-none"></div>
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-white tracking-tight">¡Calcula tu propio Número de Reynolds!</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Ajusta temperatura y caudal para ver el comportamiento real de la tinta en agua.</p>
           </div>
-          <div id="canvasVelocityTag" class="absolute bottom-2 right-2.5 text-[10px] font-mono text-sky-300 bg-slate-900/75 px-2 py-0.5 rounded-md border border-slate-800">
-            v = 0.18 m/s
-          </div>
+          <button id="resetBtn" title="Reiniciar valores" class="shrink-0 p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700/80 active:scale-95 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </button>
         </div>
 
         <!-- Botones de Presets Rápidos -->
-        <div class="grid grid-cols-3 gap-2 pt-0.5">
-          <button onclick="applyPreset('laminar')" class="py-2 px-2 rounded-xl text-xs font-semibold bg-sky-500/10 hover:bg-sky-500/20 active:scale-95 text-sky-300 border border-sky-500/30 transition flex flex-col items-center justify-center gap-0.5">
-            <span>Flujo Laminar</span>
-            <span class="text-[10px] font-mono text-sky-400/70">Re &lt; 2000</span>
+        <div class="grid grid-cols-3 gap-2 mt-3.5">
+          <button onclick="applyPreset('laminar')" class="preset-btn py-2 px-2 rounded-xl text-xs font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 transition active:scale-95">
+            Flujo Laminar
           </button>
-          <button onclick="applyPreset('transicion')" class="py-2 px-2 rounded-xl text-xs font-semibold bg-amber-500/10 hover:bg-amber-500/20 active:scale-95 text-amber-300 border border-amber-500/30 transition flex flex-col items-center justify-center gap-0.5">
-            <span>Zona Crítica</span>
-            <span class="text-[10px] font-mono text-amber-400/70">2000–4000</span>
+          <button onclick="applyPreset('transicion')" class="preset-btn py-2 px-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition active:scale-95">
+            Zona Crítica
           </button>
-          <button onclick="applyPreset('turbulento')" class="py-2 px-2 rounded-xl text-xs font-semibold bg-red-500/10 hover:bg-red-500/20 active:scale-95 text-red-300 border border-red-500/30 transition flex flex-col items-center justify-center gap-0.5">
-            <span>Turbulento</span>
-            <span class="text-[10px] font-mono text-red-400/70">Re &gt; 4000</span>
+          <button onclick="applyPreset('turbulento')" class="preset-btn py-2 px-2 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition active:scale-95">
+            Turbulento
           </button>
         </div>
       </div>
 
-      <!-- Tarjeta de Resultado Principal (Re y Régimen) -->
-      <div id="resultHighlightCard" class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-400 transition-colors duration-300">
-        <div class="flex items-center justify-between gap-2">
+      <!-- Visor Canvas: Tubería con Inyección de Tinta -->
+      <div class="glass-card rounded-2xl p-3 space-y-2.5 shadow-lg">
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span class="relative flex h-2.5 w-2.5">
+              <span id="livePing" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+              <span id="liveDot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
+            </span>
+            <span class="text-xs font-semibold text-slate-300">Visualización de Tubería en Vivo</span>
+          </div>
+          <span id="velocityTag" class="text-[11px] font-mono text-slate-400">v = 0.00 m/s</span>
+        </div>
+
+        <div class="relative rounded-xl overflow-hidden border border-slate-700/80 bg-[#060B16]">
+          <canvas id="flowCanvas" class="w-full h-44 block"></canvas>
+          <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between text-[10px] font-mono text-slate-400/90 pointer-events-none">
+            <span>Inyector de tinta</span>
+            <span id="regimeOverlayText" class="px-2 py-0.5 rounded bg-slate-900/85 border border-slate-700/70 text-sky-300">Capas paralelas estables</span>
+          </div>
+        </div>
+
+        <!-- Resultado Principal de Reynolds -->
+        <div id="reResultCard" class="rounded-xl p-3.5 bg-gradient-to-r from-sky-950/70 via-slate-900 to-slate-900 border border-sky-500/30 flex items-center justify-between transition-all duration-300">
           <div>
-            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Número de Reynolds Calculado</p>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-400 block">Número de Reynolds (Re)</span>
             <div class="flex items-baseline gap-2 mt-0.5">
-              <span id="reValueDisplay" class="text-3xl sm:text-4xl font-extrabold font-mono text-white tracking-tight">2,381</span>
-              <span class="text-xs font-mono text-slate-400">(adimensional)</span>
+              <span id="reValueDisplay" class="text-3xl font-extrabold font-mono text-sky-400 tracking-tight">1,240</span>
+              <span class="text-xs text-slate-400 font-mono">adimensional</span>
             </div>
           </div>
           <div class="text-right">
-            <span class="text-[11px] text-slate-400 block">Régimen actual</span>
-            <span id="regimeTextDisplay" class="text-sm sm:text-base font-bold text-amber-400">Flujo en Transición</span>
+            <span id="regimeTitle" class="inline-block px-3 py-1 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40">
+              RÉGIMEN LAMINAR
+            </span>
+            <p id="regimeRangeNote" class="text-[11px] text-slate-400 mt-1 font-mono">Re &lt; 2,000</p>
           </div>
         </div>
-        <p id="regimeDescription" class="text-xs text-slate-300/90 mt-2.5 pt-2.5 border-t border-slate-800/80 leading-relaxed">
-          El hilo de tinta comienza a ondularse por inestabilidades entre las fuerzas de inercia y viscosidad.
-        </p>
       </div>
 
-      <!-- Tarjeta de Controles Interactivos -->
+      <!-- Controles Interactivos -->
       <div class="glass-card rounded-2xl p-4 space-y-5">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
-          <span>Parámetros de Entrada</span>
-          <span class="text-[11px] font-normal text-sky-400">Desliza para ajustar</span>
-        </h3>
-
         <!-- Control 1: Temperatura -->
         <div class="space-y-2">
-          <div class="flex justify-between items-center">
-            <label for="tempSlider" class="text-sm font-semibold text-slate-200 flex items-center gap-1.5">
-              🌡️ Temperatura del agua
+          <div class="flex items-center justify-between">
+            <label for="tempSlider" class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center text-xs font-bold">T</span>
+              Temperatura del agua
             </label>
-            <span class="font-mono text-sm font-bold text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-lg border border-sky-500/20">
-              <span id="tempVal">25</span> °C
-            </span>
+            <div class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 font-mono text-sm font-bold text-amber-300">
+              <span id="tempVal">20</span> °C
+            </div>
           </div>
-          <input id="tempSlider" type="range" min="5" max="80" step="1" value="25" />
-          <div class="flex justify-between text-[10px] font-mono text-slate-500">
-            <span>5 °C (fría / más viscosa)</span>
-            <span>80 °C (caliente / menos viscosa)</span>
+          <input id="tempSlider" type="range" min="5" max="80" step="1" value="20" class="w-full" />
+          <div class="flex justify-between text-[10px] font-mono text-slate-500 px-0.5">
+            <span>5 °C (Fría / +Viscosa)</span>
+            <span>40 °C</span>
+            <span>80 °C (Caliente / -Viscosa)</span>
           </div>
         </div>
 
-        <!-- Control 2: Caudal Volumétrico -->
-        <div class="space-y-2">
-          <div class="flex justify-between items-center">
-            <label for="flowSlider" class="text-sm font-semibold text-slate-200 flex items-center gap-1.5">
-              💧 Caudal volumétrico (Q)
+        <!-- Control 2: Caudal -->
+        <div class="space-y-2 pt-1 border-t border-slate-800/80">
+          <div class="flex items-center justify-between">
+            <label for="flowSlider" class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center text-xs font-bold">Q</span>
+              Caudal volumétrico
             </label>
-            <span class="font-mono text-sm font-bold text-sky-400 bg-sky-500/10 px-2.5 py-0.5 rounded-lg border border-sky-500/20">
-              <span id="flowVal">1.20</span> L/min
-            </span>
+            <div class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 font-mono text-sm font-bold text-sky-300">
+              <span id="flowVal">0.80</span> L/min
+            </div>
           </div>
-          <input id="flowSlider" type="range" min="0.05" max="15.0" step="0.05" value="1.20" />
-          <div class="flex justify-between text-[10px] font-mono text-slate-500">
+          <input id="flowSlider" type="range" min="0.05" max="15.0" step="0.05" value="0.80" class="w-full" />
+          <div class="flex justify-between text-[10px] font-mono text-slate-500 px-0.5">
             <span>0.05 L/min</span>
+            <span>7.50 L/min</span>
             <span>15.0 L/min</span>
           </div>
         </div>
 
-        <!-- Control 3: Diámetro interno del tubo -->
-        <div class="space-y-2 pt-2 border-t border-slate-800/80">
-          <div class="flex justify-between items-center">
-            <label for="diamSlider" class="text-sm font-semibold text-slate-200 flex items-center gap-1.5">
-              ⭕ Diámetro interno tubo (D)
+        <!-- Control 3: Diámetro Interno del Tubo -->
+        <div class="space-y-2 pt-1 border-t border-slate-800/80">
+          <div class="flex items-center justify-between">
+            <label for="diamSlider" class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xs font-bold">D</span>
+              Diámetro interno del tubo
             </label>
-            <div class="flex items-center gap-1.5">
-              <input id="diamInput" type="number" min="5" max="50" step="0.5" value="12"
-                class="w-16 text-right font-mono text-sm font-bold text-slate-100 bg-slate-900 border border-slate-700 rounded-lg px-2 py-0.5 focus:outline-none focus:border-sky-400" />
-              <span class="text-xs font-mono text-slate-400">mm</span>
+            <div class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 font-mono text-sm font-bold text-emerald-300">
+              <span id="diamVal">12.7</span> mm <span class="text-xs font-normal text-slate-400">(½")</span>
             </div>
           </div>
-          <input id="diamSlider" type="range" min="5" max="50" step="0.5" value="12" />
-          <div class="flex justify-between text-[10px] font-mono text-slate-500">
-            <span>5 mm</span>
-            <span>Defecto: 12 mm (~1/2")</span>
-            <span>50 mm</span>
+          <input id="diamSlider" type="range" min="4" max="38" step="0.1" value="12.7" class="w-full" />
+          <div class="flex justify-between text-[10px] font-mono text-slate-500 px-0.5">
+            <span>4 mm</span>
+            <span>12.7 mm (½")</span>
+            <span>25.4 mm (1")</span>
+            <span>38 mm</span>
           </div>
         </div>
       </div>
 
-      <!-- Tarjeta de Propiedades Termofísicas Calculadas Automáticamente -->
+      <!-- Propiedades Termofísicas Calculadas Automáticamente -->
       <div class="glass-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">
-            Propiedades del Agua (Tablas a <span id="propTempLabel" class="text-slate-200">25 °C</span>)
-          </h3>
-          <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">Auto-interpolado</span>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Propiedades del Agua (Tablas a <span id="tableTempLabel">20 °C</span>)</h3>
+          <span class="text-[10px] font-mono text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">Auto-interpolado</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <!-- Velocidad Media -->
-          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-            <span class="text-[11px] text-slate-400 block">Velocidad media (v)</span>
-            <span id="velDisplay" class="font-mono text-sm sm:text-base font-bold text-slate-100 mt-0.5 block">0.177 m/s</span>
-          </div>
-
-          <!-- Densidad -->
-          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
             <span class="text-[11px] text-slate-400 block">Densidad (ρ)</span>
-            <span id="rhoDisplay" class="font-mono text-sm sm:text-base font-bold text-slate-100 mt-0.5 block">997.0 kg/m³</span>
+            <span id="rhoVal" class="text-sm font-mono font-bold text-slate-100 mt-0.5 block">998.2</span>
+            <span class="text-[10px] font-mono text-slate-500">kg/m³</span>
           </div>
 
-          <!-- Viscosidad Dinámica -->
-          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-            <span class="text-[11px] text-slate-400 block">Viscosidad din. (μ)</span>
-            <span id="muDisplay" class="font-mono text-sm sm:text-base font-bold text-sky-300 mt-0.5 block">8.90×10⁻⁴ Pa·s</span>
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+            <span class="text-[11px] text-slate-400 block">Visc. Dinámica (μ)</span>
+            <span id="muVal" class="text-sm font-mono font-bold text-slate-100 mt-0.5 block">1.002e-3</span>
+            <span class="text-[10px] font-mono text-slate-500">Pa·s</span>
           </div>
 
-          <!-- Viscosidad Cinemática -->
-          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-            <span class="text-[11px] text-slate-400 block">Viscosidad cin. (ν)</span>
-            <span id="nuDisplay" class="font-mono text-sm sm:text-base font-bold text-sky-300 mt-0.5 block">8.93×10⁻⁷ m²/s</span>
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5">
+            <span class="text-[11px] text-slate-400 block">Visc. Cinem. (ν)</span>
+            <span id="nuVal" class="text-sm font-mono font-bold text-slate-100 mt-0.5 block">1.004e-6</span>
+            <span class="text-[10px] font-mono text-slate-500">m²/s</span>
           </div>
         </div>
       </div>
 
     </section>
 
-    <!-- ========================================================= -->
-    <!-- PESTAÑA 2: TEORÍA (¿QUÉ ES Y CÓMO FUNCIONA?)              -->
-    <!-- ========================================================= -->
+    <!-- ==================== PÁGINA 2: TEORÍA Y FÓRMULAS ==================== -->
     <section id="tab-teoria" class="tab-panel hidden space-y-4">
 
-      <div class="space-y-1 pt-1">
-        <h2 class="text-xl font-extrabold text-white">¿Qué es y cómo funciona?</h2>
-        <p class="text-xs sm:text-sm text-slate-400">Fundamentos físicos detrás de la transición entre flujo laminar y turbulento.</p>
-      </div>
-
-      <!-- Tarjeta 1: Definición Física -->
       <div class="glass-card rounded-2xl p-4 space-y-2.5">
-        <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold text-sm">1</span>
-          <h3 class="text-base font-bold text-slate-100">Definición Física</h3>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          El <strong class="text-sky-300">Número de Reynolds (Re)</strong> es un parámetro adimensional utilizado en mecánica de fluidos para predecir el comportamiento de un fluido en movimiento. Representa el cociente entre las <strong class="text-white">fuerzas inerciales</strong> (que tienden a acelerar y desordenar el fluido) y las <strong class="text-white">fuerzas viscosas</strong> (que amortiguan perturbaciones y mantienen el orden).
+        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Fundamento Físico</span>
+        <h2 class="text-xl font-extrabold text-white">¿Qué es el Número de Reynolds?</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Es un parámetro adimensional propuesto por <strong class="text-white">Osborne Reynolds (1883)</strong> que compara dos fuerzas opuestas dentro de un fluido en movimiento:
         </p>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 flex items-center justify-around text-center">
-          <div>
-            <span class="text-sky-400 font-bold block">Fuerzas Inerciales</span>
-            <span class="text-[11px] text-slate-400">ρ · v · D</span>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <div class="rounded-xl bg-slate-900/90 border border-sky-500/25 p-3">
+            <span class="text-xs font-bold text-sky-400 block">Fuerzas Inerciales</span>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Impulsan al fluido a moverse rápido y generar remolinos e inestabilidad.</p>
           </div>
-          <span class="text-slate-600 font-mono text-lg">vs</span>
-          <div>
-            <span class="text-amber-400 font-bold block">Fuerzas Viscosas</span>
-            <span class="text-[11px] text-slate-400">μ (fricción interna)</span>
+          <div class="rounded-xl bg-slate-900/90 border border-amber-500/25 p-3">
+            <span class="text-xs font-bold text-amber-400 block">Fuerzas Viscosas</span>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Fricción interna del fluido que amortigua perturbaciones y mantiene el orden.</p>
           </div>
         </div>
       </div>
 
-      <!-- Tarjeta 2: Ecuaciones Principales -->
+      <!-- Tarjeta de Ecuaciones -->
       <div class="glass-card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold text-sm">2</span>
-          <h3 class="text-base font-bold text-slate-100">Ecuaciones Principales</h3>
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+          Ecuación para Tuberías Circulares
+        </h3>
+
+        <div class="rounded-xl bg-[#070D19] border border-slate-800 p-3.5 text-center space-y-2">
+          <div class="font-mono text-lg font-bold text-sky-300">
+            Re = (ρ · v · D) / μ = (v · D) / ν
+          </div>
+          <p class="text-[11px] text-slate-400 font-mono">
+            donde v = Q / A = 4Q / (π · D²)
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 text-center">
-            <span class="text-[11px] text-slate-400 uppercase tracking-wider block mb-1">Con Viscosidad Dinámica (μ)</span>
-            <div class="font-mono text-base sm:text-lg font-bold text-sky-300">
-              Re = (ρ · v · D) / μ
-            </div>
-          </div>
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3.5 text-center">
-            <span class="text-[11px] text-slate-400 uppercase tracking-wider block mb-1">Con Viscosidad Cinemática (ν)</span>
-            <div class="font-mono text-base sm:text-lg font-bold text-sky-300">
-              Re = (v · D) / ν
-            </div>
-          </div>
-        </div>
-
-        <ul class="text-xs text-slate-300 space-y-1.5 pt-1">
-          <li><strong class="font-mono text-sky-400">ρ</strong> : Densidad del fluido (<span class="font-mono">kg/m³</span>)</li>
-          <li><strong class="font-mono text-sky-400">v</strong> : Velocidad media del flujo (<span class="font-mono">m/s</span>), calculada como <span class="font-mono">Q / Área</span></li>
-          <li><strong class="font-mono text-sky-400">D</strong> : Diámetro interno de la tubería (<span class="font-mono">m</span>)</li>
-          <li><strong class="font-mono text-sky-400">μ</strong> : Viscosidad dinámica (<span class="font-mono">Pa·s</span>) y <strong class="font-mono text-sky-400">ν = μ/ρ</strong> (<span class="font-mono">m²/s</span>)</li>
+        <ul class="space-y-2 text-xs text-slate-300">
+          <li class="flex justify-between py-1.5 border-b border-slate-800/80">
+            <span class="font-mono text-sky-400 font-bold">ρ (Densidad)</span>
+            <span class="text-slate-400">Masa por volumen [kg/m³]</span>
+          </li>
+          <li class="flex justify-between py-1.5 border-b border-slate-800/80">
+            <span class="font-mono text-sky-400 font-bold">v (Velocidad media)</span>
+            <span class="text-slate-400">Rapidez promedio del flujo [m/s]</span>
+          </li>
+          <li class="flex justify-between py-1.5 border-b border-slate-800/80">
+            <span class="font-mono text-sky-400 font-bold">D (Diámetro interno)</span>
+            <span class="text-slate-400">Longitud característica [m]</span>
+          </li>
+          <li class="flex justify-between py-1.5 border-b border-slate-800/80">
+            <span class="font-mono text-sky-400 font-bold">μ (Viscosidad dinámica)</span>
+            <span class="text-slate-400">Resistencia al corte [Pa·s]</span>
+          </li>
+          <li class="flex justify-between py-1">
+            <span class="font-mono text-sky-400 font-bold">ν (Viscosidad cinemática)</span>
+            <span class="text-slate-400">Relación μ / ρ [m²/s]</span>
+          </li>
         </ul>
       </div>
 
-      <!-- Tarjeta 3: Regímenes de Flujo en Tuberías -->
+      <!-- Los 3 Regímenes de Flujo -->
       <div class="glass-card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold text-sm">3</span>
-          <h3 class="text-base font-bold text-slate-100">Regímenes en Conductos Cerrados</h3>
+        <h3 class="text-sm font-bold text-white">Clasificación de Regímenes (Flujo Interno)</h3>
+
+        <div class="rounded-xl bg-sky-950/35 border border-sky-500/30 p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sky-300">1. Flujo Laminar</span>
+            <span class="text-xs font-mono font-bold text-sky-400">Re &lt; 2,000</span>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Las partículas se desplazan en láminas paralelas sin mezclarse. El hilo de tinta permanece recto, fino y bien definido.
+          </p>
         </div>
 
-        <div class="space-y-2.5">
-          <!-- Laminar -->
-          <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/30">
-            <div class="flex justify-between items-center mb-1">
-              <span class="font-bold text-sm text-sky-300">Flujo Laminar</span>
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Re &lt; 2,000</span>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Las partículas del fluido se desplazan en láminas paralelas ordenadas sin mezclarse radialmente. El filamento de tinta permanece recto y nítido.
-            </p>
+        <div class="rounded-xl bg-amber-950/35 border border-amber-500/30 p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-300">2. Zona de Transición</span>
+            <span class="text-xs font-mono font-bold text-amber-400">2,000 ≤ Re ≤ 4,000</span>
           </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            El flujo se vuelve inestable. La línea de tinta comienza a ondularse, vibrar y romperse de forma intermitente.
+          </p>
+        </div>
 
-          <!-- Transición -->
-          <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
-            <div class="flex justify-between items-center mb-1">
-              <span class="font-bold text-sm text-amber-300">Zona de Transición</span>
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">2,000 ≤ Re ≤ 4,000</span>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Régimen inestable donde aparecen fluctuaciones intermitentes. Pequeñas vibraciones o rugosidades hacen que la tinta oscile en ondas.
-            </p>
+        <div class="rounded-xl bg-rose-950/35 border border-rose-500/30 p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-rose-300">3. Flujo Turbulento</span>
+            <span class="text-xs font-mono font-bold text-rose-400">Re &gt; 4,000</span>
           </div>
-
-          <!-- Turbulento -->
-          <div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30">
-            <div class="flex justify-between items-center mb-1">
-              <span class="font-bold text-sm text-red-300">Flujo Turbulento</span>
-              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-red-500/20 text-red-300">Re &gt; 4,000</span>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Movimiento caótico tridimensional con remolinos (vórtices) y mezcla intensa. La tinta se difunde rápidamente tiñendo toda la sección del tubo.
-            </p>
-          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Movimiento caótico tridimensional con vórtices y remolinos. La tinta se dispersa rápidamente tiñendo todo el conducto.
+          </p>
         </div>
       </div>
 
-      <!-- Tarjeta 4: Contexto Histórico -->
-      <div class="glass-card rounded-2xl p-4 space-y-2">
-        <div class="flex items-center gap-2">
-          <span class="w-7 h-7 rounded-lg bg-slate-800 text-slate-300 flex items-center justify-center font-bold text-sm">4</span>
-          <h3 class="text-base font-bold text-slate-100">El Experimento de Osborne Reynolds (1883)</h3>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          En 1883, el ingeniero irlandés <strong class="text-white">Osborne Reynolds</strong> demostró visualmente esta transición inyectando un fino chorro de colorante en el eje de un tubo de vidrio con agua circulando a distintas velocidades, sentando las bases modernas de la hidráulica y la aerodinámica experimental.
+      <!-- Nota sobre el efecto de la temperatura -->
+      <div class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-400 space-y-1.5">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">¿Por qué importa la temperatura?</h4>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Al calentar el agua de <strong class="text-white">10 °C a 60 °C</strong>, su viscosidad cae más de un <strong class="text-white">60%</strong>. Esto hace que el Número de Reynolds aumente drásticamente incluso manteniendo exactamente el mismo caudal y la misma tubería.
         </p>
-      </div>
-
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- PESTAÑA 3: TU DISPOSITIVO Y APLICACIONES                  -->
-    <!-- ========================================================= -->
-    <section id="tab-dispositivo" class="tab-panel hidden space-y-4">
-
-      <div class="space-y-1 pt-1">
-        <h2 class="text-xl font-extrabold text-white">Guía del Dispositivo y Usos</h2>
-        <p class="text-xs sm:text-sm text-slate-400">Cómo aprovechar tu banco de pruebas físico junto con esta aplicación.</p>
-      </div>
-
-      <!-- Tarjeta 1: Uso combinado con el prototipo físico -->
-      <div class="glass-card rounded-2xl p-4 space-y-3">
-        <h3 class="text-base font-bold text-sky-300 flex items-center gap-2">
-          <span>⚙️</span> Operación con el Dispositivo Físico
-        </h3>
-        <div class="space-y-2.5 text-xs sm:text-sm text-slate-300">
-          <div class="flex gap-3 items-start">
-            <span class="font-mono font-bold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">01</span>
-            <p><strong class="text-white">Mide la temperatura del tanque:</strong> Usa un termómetro en el depósito de agua. Al ingresarla en el simulador, se actualiza automáticamente la viscosidad real.</p>
-          </div>
-          <div class="flex gap-3 items-start">
-            <span class="font-mono font-bold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">02</span>
-            <p><strong class="text-white">Regula la válvula de descarga:</strong> Abre lentamente la válvula del equipo mientras abres la aguja inyectora de colorante.</p>
-          </div>
-          <div class="flex gap-3 items-start">
-            <span class="font-mono font-bold text-sky-400 bg-sky-500/10 px-2 py-0.5 rounded border border-sky-500/20">03</span>
-            <p><strong class="text-white">Compara el caudal (Q):</strong> Ingresa el caudal medido (por rotámetro o aforo volumétrico) y verifica que el patrón visual en el tubo real coincida con la simulación.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tarjeta 2: Verificación de Unidades -->
-      <div class="glass-card rounded-2xl p-4 space-y-2.5">
-        <h3 class="text-base font-bold text-amber-300 flex items-center gap-2">
-          <span>📐</span> Consistencia de Unidades (SI)
-        </h3>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          El error más común al calcular <span class="font-mono text-white">Re</span> manualmente es mezclar litros/minuto o milímetros sin convertirlos al Sistema Internacional:
-        </p>
-        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 font-mono text-xs text-slate-300 space-y-1.5">
-          <div>• <span class="text-sky-400">1 L/min</span> = 1.6667 × 10⁻⁵ m³/s</div>
-          <div>• <span class="text-sky-400">1 mm</span> = 0.001 m (10⁻³ m)</div>
-          <div>• <span class="text-sky-400">Área tubería</span> = π · (D / 2)²</div>
-        </div>
-      </div>
-
-      <!-- Tarjeta 3: Aplicaciones en Ingeniería -->
-      <div class="glass-card rounded-2xl p-4 space-y-3">
-        <h3 class="text-base font-bold text-emerald-300 flex items-center gap-2">
-          <span>🏭</span> Aplicaciones en Ingeniería
-        </h3>
-        <div class="grid grid-cols-1 gap-2.5 text-xs">
-          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-            <strong class="text-white text-sm block mb-0.5">Redes Hidráulicas y Bombeo</strong>
-            <span class="text-slate-400">Determina el factor de fricción de Darcy-Weisbach (Diagrama de Moody) para calcular pérdidas de presión y potencia requerida en bombas.</span>
-          </div>
-          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-            <strong class="text-white text-sm block mb-0.5">Sistemas HVAC y Climatización</strong>
-            <span class="text-slate-400">Dimensionamiento de ductos de aire acondicionado y enfriadores (chillers) donde la turbulencia mejora la transferencia de calor.</span>
-          </div>
-          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3">
-            <strong class="text-white text-sm block mb-0.5">Instrumentación y Medición de Flujo</strong>
-            <span class="text-slate-400">Calibración de caudalímetros (tubos Venturi, placas de orificio y rotámetros) cuyo coeficiente de descarga depende directamente de Re.</span>
-          </div>
-        </div>
       </div>
 
     </section>
 
   </main>
 
-  <!-- Barra de Navegación Inferior Fija (Estilo App Móvil) -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0B1120]/95 backdrop-blur-lg border-t border-slate-800 px-3 py-2">
-    <div class="max-w-xl mx-auto grid grid-cols-3 gap-1.5">
-      <button onclick="switchTab('simulador')" id="nav-simulador"
-        class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30 transition">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+  <!-- Barra de Navegación Inferior Tipo App Móvil (2 Pestañas) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#0B1120]/95 backdrop-blur-lg border-t border-slate-800">
+    <div class="max-w-lg mx-auto grid grid-cols-2 px-4 py-1.5">
+      <button onclick="switchTab('simulador')" id="nav-simulador" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-sky-400 bg-sky-500/10 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
         </svg>
         <span class="text-[11px] font-bold">Simulador</span>
       </button>
 
-      <button onclick="switchTab('teoria')" id="nav-teoria"
-        class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 hover:text-slate-200 border border-transparent transition">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+      <button onclick="switchTab('teoria')" id="nav-teoria" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
         </svg>
         <span class="text-[11px] font-semibold">Teoría</span>
-      </button>
-
-      <button onclick="switchTab('dispositivo')" id="nav-dispositivo"
-        class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 hover:text-slate-200 border border-transparent transition">
-        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-        <span class="text-[11px] font-semibold">Dispositivo</span>
       </button>
     </div>
   </nav>
 
-  <!-- Lógica de Simulación Física, Interpolación de Tablas y Animación en Canvas -->
   <script>
-    /**
-     * Tabla termofísica estándar del agua líquida a presión atmosférica (0 °C a 100 °C)
-     * T: Temperatura (°C)
-     * rho: Densidad (kg/m^3)
-     * mu: Viscosidad dinámica (Pa·s)
-     */
-    const WATER_TABLE = [
-      { T: 0,   rho: 999.84, mu: 1.792e-3 },
-      { T: 5,   rho: 999.97, mu: 1.519e-3 },
-      { T: 10,  rho: 999.70, mu: 1.307e-3 },
-      { T: 15,  rho: 999.10, mu: 1.138e-3 },
-      { T: 20,  rho: 998.21, mu: 1.002e-3 },
-      { T: 25,  rho: 997.05, mu: 0.890e-3 },
-      { T: 30,  rho: 995.65, mu: 0.798e-3 },
-      { T: 35,  rho: 994.03, mu: 0.719e-3 },
-      { T: 40,  rho: 992.22, mu: 0.653e-3 },
-      { T: 45,  rho: 990.21, mu: 0.596e-3 },
-      { T: 50,  rho: 988.04, mu: 0.547e-3 },
-      { T: 55,  rho: 985.69, mu: 0.504e-3 },
-      { T: 60,  rho: 983.20, mu: 0.467e-3 },
-      { T: 65,  rho: 980.55, mu: 0.433e-3 },
-      { T: 70,  rho: 977.76, mu: 0.404e-3 },
-      { T: 75,  rho: 974.84, mu: 0.378e-3 },
-      { T: 80,  rho: 971.79, mu: 0.355e-3 },
-      { T: 90,  rho: 965.31, mu: 0.315e-3 },
-      { T: 100, rho: 958.35, mu: 0.282e-3 }
-    ];
-
-    // Interpolación lineal precisa de propiedades del agua según temperatura
-    function getWaterProperties(tempC) {
-      const clampedT = Math.max(0, Math.min(100, tempC));
-      for (let i = 0; i < WATER_TABLE.length - 1; i++) {
-        const p1 = WATER_TABLE[i];
-        const p2 = WATER_TABLE[i + 1];
-        if (clampedT >= p1.T && clampedT <= p2.T) {
-          const factor = (clampedT - p1.T) / (p2.T - p1.T);
-          const rho = p1.rho + factor * (p2.rho - p1.rho);
-          const mu = p1.mu + factor * (p2.mu - p1.mu);
-          const nu = mu / rho;
-          return { rho, mu, nu };
-        }
-      }
-      const last = WATER_TABLE[WATER_TABLE.length - 1];
-      return { rho: last.rho, mu: last.mu, nu: last.mu / last.rho };
-    }
-
-    // Estado global del simulador
-    const state = {
-      tempC: 25,
-      flowLpm: 1.20,
-      diamMm: 12,
-      re: 2381,
-      velocity: 0.177,
-      regime: 'transicion', // 'laminar' | 'transicion' | 'turbulento'
-      phase: 0
-    };
-
-    // Referencias DOM
-    const tempSlider = document.getElementById('tempSlider');
-    const flowSlider = document.getElementById('flowSlider');
-    const diamSlider = document.getElementById('diamSlider');
-    const diamInput = document.getElementById('diamInput');
-
-    const tempVal = document.getElementById('tempVal');
-    const flowVal = document.getElementById('flowVal');
-    const propTempLabel = document.getElementById('propTempLabel');
-
-    const reValueDisplay = document.getElementById('reValueDisplay');
-    const regimeTextDisplay = document.getElementById('regimeTextDisplay');
-    const regimeDescription = document.getElementById('regimeDescription');
-    const resultHighlightCard = document.getElementById('resultHighlightCard');
-    const regimePill = document.getElementById('regimePill');
-    const headerBadge = document.getElementById('headerBadge');
-    const canvasVelocityTag = document.getElementById('canvasVelocityTag');
-
-    const velDisplay = document.getElementById('velDisplay');
-    const rhoDisplay = document.getElementById('rhoDisplay');
-    const muDisplay = document.getElementById('muDisplay');
-    const nuDisplay = document.getElementById('nuDisplay');
-
-    // Formateo científico limpio (ej. 8.90×10⁻⁴)
-    function formatScientific(num) {
-      if (num === 0) return '0';
-      const exp = Math.floor(Math.log10(Math.abs(num)));
-      const mantissa = (num / Math.pow(10, exp)).toFixed(2);
-      const superscripts = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
-      const expStr = exp.toString().split('').map(c => superscripts[c] || c).join('');
-      return `${mantissa}×10${expStr}`;
-    }
-
-    // Recalcular Reynolds y actualizar interfaz
-    function updateSimulation() {
-      state.tempC = parseFloat(tempSlider.value);
-      state.flowLpm = parseFloat(flowSlider.value);
-      state.diamMm = parseFloat(diamSlider.value);
-
-      // Actualizar etiquetas de controles
-      tempVal.textContent = state.tempC.toFixed(0);
-      flowVal.textContent = state.flowLpm.toFixed(2);
-      propTempLabel.textContent = `${state.tempC.toFixed(0)} °C`;
-
-      // Propiedades del agua
-      const { rho, mu, nu } = getWaterProperties(state.tempC);
-
-      // Conversiones al SI
-      const Q_m3s = (state.flowLpm / 1000) / 60; // L/min -> m^3/s
-      const D_m = state.diamMm / 1000;            // mm -> m
-      const area = Math.PI * Math.pow(D_m / 2, 2);
-      const velocity = Q_m3s / area;              // m/s
-      const re = (rho * velocity * D_m) / mu;
-
-      state.velocity = velocity;
-      state.re = re;
-
-      // Mostrar valores numéricos
-      reValueDisplay.textContent = Math.round(re).toLocaleString('es-MX');
-      headerBadge.textContent = `Re: ${Math.round(re).toLocaleString('es-MX')}`;
-      velDisplay.textContent = `${velocity.toFixed(3)} m/s`;
-      canvasVelocityTag.textContent = `v = ${velocity.toFixed(2)} m/s`;
-      rhoDisplay.textContent = `${rho.toFixed(1)} kg/m³`;
-      muDisplay.textContent = `${formatScientific(mu)} Pa·s`;
-      nuDisplay.textContent = `${formatScientific(nu)} m²/s`;
-
-      // Clasificación del régimen y actualización visual de tarjetas
-      if (re < 2000) {
-        state.regime = 'laminar';
-        regimeTextDisplay.textContent = 'Flujo Laminar';
-        regimeTextDisplay.className = 'text-sm sm:text-base font-bold text-sky-400';
-        resultHighlightCard.className = 'glass-card rounded-2xl p-4 border-l-4 border-l-sky-400 transition-colors duration-300';
-        regimePill.textContent = 'Laminar';
-        regimePill.className = 'px-2.5 py-0.5 rounded-full font-bold text-[11px] uppercase tracking-wide bg-sky-500/20 text-sky-400 border border-sky-500/40';
-        headerBadge.className = 'px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-sky-500/15 text-sky-400 border border-sky-400/30 transition-colors duration-300';
-        regimeDescription.textContent = 'Dominan las fuerzas viscosas: las capas de agua se deslizan ordenadamente y el hilo de tinta viaja recto sin dispersarse.';
-      } else if (re <= 4000) {
-        state.regime = 'transicion';
-        regimeTextDisplay.textContent = 'Flujo en Transición';
-        regimeTextDisplay.className = 'text-sm sm:text-base font-bold text-amber-400';
-        resultHighlightCard.className = 'glass-card rounded-2xl p-4 border-l-4 border-l-amber-400 transition-colors duration-300';
-        regimePill.textContent = 'Transición';
-        regimePill.className = 'px-2.5 py-0.5 rounded-full font-bold text-[11px] uppercase tracking-wide bg-amber-500/20 text-amber-400 border border-amber-500/40';
-        headerBadge.className = 'px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-400/30 transition-colors duration-300';
-        regimeDescription.textContent = 'Zona crítica e inestable: el filamento de tinta empieza a ondularse y presenta pequeños quiebres intermitentes.';
-      } else {
-        state.regime = 'turbulento';
-        regimeTextDisplay.textContent = 'Flujo Turbulento';
-        regimeTextDisplay.className = 'text-sm sm:text-base font-bold text-red-400';
-        resultHighlightCard.className = 'glass-card rounded-2xl p-4 border-l-4 border-l-red-500 transition-colors duration-300';
-        regimePill.textContent = 'Turbulento';
-        regimePill.className = 'px-2.5 py-0.5 rounded-full font-bold text-[11px] uppercase tracking-wide bg-red-500/20 text-red-400 border border-red-500/40';
-        headerBadge.className = 'px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-red-500/15 text-red-400 border border-red-400/30 transition-colors duration-300';
-        regimeDescription.textContent = 'Dominan las fuerzas inerciales: se forman remolinos caóticos que rompen la línea de tinta y mezclan todo el tubo.';
-      }
-    }
-
-    // Presets rápidos para demostración en vivo
-    function applyPreset(type) {
-      if (type === 'laminar') {
-        tempSlider.value = 20;
-        flowSlider.value = 0.55;
-        diamSlider.value = 12;
-        diamInput.value = 12;
-      } else if (type === 'transicion') {
-        tempSlider.value = 25;
-        flowSlider.value = 1.45;
-        diamSlider.value = 12;
-        diamInput.value = 12;
-      } else if (type === 'turbulento') {
-        tempSlider.value = 30;
-        flowSlider.value = 5.50;
-        diamSlider.value = 12;
-        diamInput.value = 12;
-      }
-      updateSimulation();
-    }
-
-    // Listeners de controles
-    tempSlider.addEventListener('input', updateSimulation);
-    flowSlider.addEventListener('input', updateSimulation);
-    diamSlider.addEventListener('input', () => {
-      diamInput.value = diamSlider.value;
-      updateSimulation();
-    });
-    diamInput.addEventListener('input', () => {
-      let val = parseFloat(diamInput.value);
-      if (!isNaN(val)) {
-        val = Math.max(5, Math.min(50, val));
-        diamSlider.value = val;
-        updateSimulation();
-      }
-    });
-
-    // =========================================================================
-    // MOTOR DE ANIMACIÓN EN CANVAS: TUBERÍA + TINTA EN TIEMPO REAL
-    // =========================================================================
-    const canvas = document.getElementById('flowCanvas');
-    const ctx = canvas.getContext('2d');
-    const canvasWrapper = document.getElementById('canvasWrapper');
-
-    // Partículas de tinta para transición/turbulencia y trazadores de agua
-    const inkParticles = [];
-    const MAX_PARTICLES = 170;
-    const waterSpecks = [];
-
-    function resizeCanvas() {
-      const rect = canvasWrapper.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-
-    // Inicializar partículas flotantes sutiles en el agua
-    for (let i = 0; i < 28; i++) {
-      waterSpecks.push({
-        x: Math.random() * 600,
-        y: (Math.random() - 0.5) * 0.85,
-        r: 0.8 + Math.random() * 1.2,
-        alpha: 0.12 + Math.random() * 0.18
-      });
-    }
-
-    function spawnInkParticle(nozzleX, centerY, tubeRadius) {
-      const re = state.re;
-      // Intensidad de dispersión según Re
-      let turbFactor = 0;
-      if (re > 2000 && re <= 4000) {
-        turbFactor = ((re - 2000) / 2000) * 0.35;
-      } else if (re > 4000) {
-        turbFactor = Math.min(1.0, 0.45 + ((re - 4000) / 8000) * 0.55);
-      }
-
-      inkParticles.push({
-        x: nozzleX + 2,
-        y: centerY + (Math.random() - 0.5) * 2,
-        vx: 1.8 + Math.min(7.5, state.velocity * 4.5) * (0.85 + Math.random() * 0.3),
-        vy: (Math.random() - 0.5) * turbFactor * 4.2,
-        size: 1.8 + Math.random() * 2.4,
-        life: 1.0,
-        turb: turbFactor,
-        seed: Math.random() * Math.PI * 2
-      });
-
-      if (inkParticles.length > MAX_PARTICLES) {
-        inkParticles.shift();
-      }
-    }
-
-    function renderLoop() {
-      const width = canvasWrapper.clientWidth;
-      const height = canvasWrapper.clientHeight;
-      if (width === 0 || height === 0) {
-        requestAnimationFrame(renderLoop);
-        return;
-      }
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Geometría de la tubería transparente
-      const tubeMarginY = 26;
-      const tubeTop = tubeMarginY;
-      const tubeBottom = height - tubeMarginY;
-      const tubeHeight = tubeBottom - tubeTop;
-      const centerY = height / 2;
-      const tubeRadius = tubeHeight / 2;
-      const nozzleX = 48;
-
-      // 1. Fondo interior del tubo con gradiente de agua
-      const waterGrad = ctx.createLinearGradient(0, tubeTop, 0, tubeBottom);
-      waterGrad.addColorStop(0, 'rgba(14, 165, 233, 0.14)');
-      waterGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.05)');
-      waterGrad.addColorStop(1, 'rgba(14, 165, 233, 0.16)');
-      ctx.fillStyle = waterGrad;
-      ctx.fillRect(0, tubeTop, width, tubeHeight);
-
-      // 2. Partículas sutiles del agua (perfil parabólico en laminar, más plano en turbulento)
-      const visualSpeed = Math.max(0.6, Math.min(8.5, state.velocity * 4.8));
-      state.phase += visualSpeed * 0.045;
-
-      waterSpecks.forEach(sp => {
-        // Perfil de velocidad radial (parabólico vs turbulento)
-        const rNorm = Math.abs(sp.y);
-        const profileFactor = state.regime === 'laminar'
-          ? (1 - rNorm * rNorm) * 1.3
-          : Math.pow(1 - rNorm, 1 / 7) * 1.05;
-
-        sp.x += visualSpeed * Math.max(0.25, profileFactor);
-        if (sp.x > width) sp.x = 0;
-
-        const py = centerY + sp.y * (tubeRadius - 6);
-        ctx.beginPath();
-        ctx.arc(sp.x, py, sp.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(186, 230, 253, ${sp.alpha})`;
-        ctx.fill();
-      });
-
-      // 3. Dibujo de la Tinta según el Número de Reynolds
-      const re = state.re;
-
-      if (re < 2000) {
-        // --- RÉGIMEN LAMINAR: Filamento continuo, recto y nítido ---
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(nozzleX, centerY);
-        ctx.lineTo(width, centerY);
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
-        ctx.lineWidth = 7;
-        ctx.stroke();
-
-        // Núcleo brillante de tinta + ligerísima pulsación de avance
-        ctx.beginPath();
-        ctx.moveTo(nozzleX, centerY);
-        ctx.lineTo(width, centerY);
-        ctx.strokeStyle = '#38BDF8';
-        ctx.lineWidth = 2.6;
-        ctx.stroke();
-
-        // Marcadores de avance dentro del hilo laminar para percibir la velocidad
-        ctx.fillStyle = '#E0F2FE';
-        const spacing = 36;
-        const offset = (state.phase * 14) % spacing;
-        for (let x = nozzleX + offset; x < width; x += spacing) {
-          ctx.beginPath();
-          ctx.arc(x, centerY, 1.4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-
-      } else if (re <= 4000) {
-        // --- ZONA DE TRANSICIÓN: Onda sinusoidal inestable + pequeños remolinos ---
-        const transitionRatio = (re - 2000) / 2000; // 0 a 1
-        const maxAmp = 4 + transitionRatio * (tubeRadius * 0.42);
-
-        ctx.save();
-        // Halo difuso
-        ctx.beginPath();
-        for (let x = nozzleX; x <= width; x += 3) {
-          const dist = x - nozzleX;
-          // La onda crece conforme avanza por el tubo
-          const growth = Math.min(1, dist / (width * 0.55));
-          const wave1 = Math.sin(dist * 0.045 - state.phase * 1.4);
-          const wave2 = Math.sin(dist * 0.11 - state.phase * 2.1) * 0.35;
-          const y = centerY + (wave1 + wave2) * maxAmp * growth;
-          if (x === nozzleX) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = 'rgba(245, 158, 11, 0.22)';
-        ctx.lineWidth = 6 + transitionRatio * 4;
-        ctx.stroke();
-
-        // Línea principal ondulada
-        ctx.strokeStyle = '#38BDF8';
-        ctx.lineWidth = 2.3;
-        ctx.stroke();
-        ctx.restore();
-
-        // Algunas partículas desprendiéndose en la segunda mitad del tubo
-        if (Math.random() < 0.35 + transitionRatio * 0.4) {
-          spawnInkParticle(nozzleX + (width - nozzleX) * 0.35, centerY, tubeRadius);
-        }
-
-      } else {
-        // --- RÉGIMEN TURBULENTO: Corto tramo inicial + ruptura total en remolinos ---
-        const stableLen = Math.max(10, 38 - ((re - 4000) / 10000) * 28);
-
-        // Pequeño tramo justo al salir de la boquilla antes de romperse
-        ctx.beginPath();
-        ctx.moveTo(nozzleX, centerY);
-        ctx.lineTo(nozzleX + stableLen, centerY + Math.sin(state.phase * 3) * 2);
-        ctx.strokeStyle = '#38BDF8';
-        ctx.lineWidth = 2.5;
-        ctx.stroke();
-
-        // Nube difusa de tinta mezclada en el tubo
-        const cloudGrad = ctx.createLinearGradient(nozzleX + stableLen, 0, width, 0);
-        cloudGrad.addColorStop(0, 'rgba(56, 189, 248, 0.04)');
-        cloudGrad.addColorStop(0.25, 'rgba(56, 189, 248, 0.16)');
-        cloudGrad.addColorStop(1, 'rgba(56, 189, 248, 0.24)');
-        ctx.fillStyle = cloudGrad;
-        ctx.fillRect(nozzleX + stableLen, tubeTop + 2, width - (nozzleX + stableLen), tubeHeight - 4);
-
-        // Inyectar múltiples partículas caóticas por frame
-        for (let k = 0; k < 3; k++) {
-          spawnInkParticle(nozzleX + stableLen, centerY, tubeRadius);
-        }
-      }
-
-      // Actualizar y dibujar partículas de dispersión (Transición y Turbulento)
-      if (re >= 2000) {
-        for (let i = inkParticles.length - 1; i >= 0; i--) {
-          const p = inkParticles[i];
-          p.x += p.vx;
-          // Movimiento caótico tipo vórtice
-          const eddy = Math.sin(p.x * 0.06 + p.seed + state.phase) * p.turb * 3.2;
-          p.y += p.vy + eddy;
-
-          // Rebotar suavemente en las paredes internas del tubo
-          if (p.y < tubeTop + 4) {
-            p.y = tubeTop + 4;
-            p.vy = Math.abs(p.vy) * 0.8;
-          } else if (p.y > tubeBottom - 4) {
-            p.y = tubeBottom - 4;
-            p.vy = -Math.abs(p.vy) * 0.8;
-          }
-
-          if (p.x > width + 10) {
-            inkParticles.splice(i, 1);
-            continue;
-          }
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = state.regime === 'turbulento'
-            ? 'rgba(56, 189, 248, 0.72)'
-            : 'rgba(125, 211, 252, 0.65)';
-          ctx.fill();
-        }
-      } else {
-        // Limpiar partículas residuales si baja a laminar
-        inkParticles.length = 0;
-      }
-
-      // 4. Aguja / Boquilla inyectora de tinta (lado izquierdo)
-      ctx.save();
-      ctx.fillStyle = '#334155';
-      ctx.strokeStyle = '#94A3B8';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(0, centerY - 5);
-      ctx.lineTo(nozzleX - 10, centerY - 5);
-      ctx.lineTo(nozzleX, centerY - 1.5);
-      ctx.lineTo(nozzleX, centerY + 1.5);
-      ctx.lineTo(nozzleX - 10, centerY + 5);
-      ctx.lineTo(0, centerY + 5);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Punta brillante de tinta en la boquilla
-      ctx.beginPath();
-      ctx.arc(nozzleX, centerY, 2.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#38BDF8';
-      ctx.fill();
-      ctx.restore();
-
-      // 5. Paredes de vidrio/acrílico del tubo (superior e inferior)
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
-      ctx.fillRect(0, tubeTop - 3, width, 3);
-      ctx.fillRect(0, tubeBottom, width, 3);
-
-      // Reflejo especular de vidrio en la parte superior del tubo
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-      ctx.fillRect(0, tubeTop + 3, width, 4);
-
-      requestAnimationFrame(renderLoop);
-    }
-
-    // =========================================================================
-    // NAVEGACIÓN ENTRE PESTAÑAS (TARJETAS)
-    // =========================================================================
-    function switchTab(tabId) {
-      const panels = ['simulador', 'teoria', 'dispositivo'];
-      panels.forEach(id => {
-        const panel = document.getElementById(`tab-${id}`);
-        const btn = document.getElementById(`nav-${id}`);
-        if (id === tabId) {
+    // ==================== 1. NAVEGACIÓN ENTRE PESTAÑAS ====================
+    function switchTab(tabName) {
+      const tabs = ['simulador', 'teoria'];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
           panel.classList.remove('hidden');
-          btn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30 transition';
+          btn.classList.add('text-sky-400', 'bg-sky-500/10');
+          btn.classList.remove('text-slate-400');
+          btn.querySelector('span').classList.replace('font-semibold', 'font-bold');
         } else {
           panel.classList.add('hidden');
-          btn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-slate-400 hover:text-slate-200 border border-transparent transition';
+          btn.classList.remove('text-sky-400', 'bg-sky-500/10');
+          btn.classList.add('text-slate-400');
+          btn.querySelector('span').classList.replace('font-bold', 'font-semibold');
         }
       });
 
-      if (tabId === 'simulador') {
+      if (tabName === 'simulador') {
         resizeCanvas();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Inicialización al cargar la página
-    window.addEventListener('DOMContentLoaded', () => {
-      resizeCanvas();
+    // ==================== 2. TABLAS TERMOFÍSICAS DEL AGUA ====================
+    const waterTable = [
+      { T: 0,  rho: 999.8, mu: 1.792e-3 },
+      { T: 5,  rho: 1000.0, mu: 1.519e-3 },
+      { T: 10, rho: 999.7, mu: 1.307e-3 },
+      { T: 15, rho: 999.1, mu: 1.138e-3 },
+      { T: 20, rho: 998.2, mu: 1.002e-3 },
+      { T: 25, rho: 997.0, mu: 0.890e-3 },
+      { T: 30, rho: 995.6, mu: 0.798e-3 },
+      { T: 35, rho: 994.0, mu: 0.719e-3 },
+      { T: 40, rho: 992.2, mu: 0.653e-3 },
+      { T: 45, rho: 990.2, mu: 0.596e-3 },
+      { T: 50, rho: 988.1, mu: 0.547e-3 },
+      { T: 55, rho: 985.7, mu: 0.504e-3 },
+      { T: 60, rho: 983.2, mu: 0.467e-3 },
+      { T: 65, rho: 980.6, mu: 0.434e-3 },
+      { T: 70, rho: 977.8, mu: 0.404e-3 },
+      { T: 75, rho: 974.9, mu: 0.378e-3 },
+      { T: 80, rho: 971.8, mu: 0.355e-3 },
+      { T: 85, rho: 968.6, mu: 0.334e-3 },
+      { T: 90, rho: 965.3, mu: 0.315e-3 },
+      { T: 95, rho: 961.9, mu: 0.298e-3 },
+      { T: 100, rho: 958.4, mu: 0.282e-3 }
+    ];
+
+    function getWaterProperties(tempC) {
+      if (tempC <= waterTable[0].T) {
+        const { rho, mu } = waterTable[0];
+        return { rho, mu, nu: mu / rho };
+      }
+      const last = waterTable[waterTable.length - 1];
+      if (tempC >= last.T) {
+        return { rho: last.rho, mu: last.mu, nu: last.mu / last.rho };
+      }
+      for (let i = 0; i < waterTable.length - 1; i++) {
+        const p1 = waterTable[i];
+        const p2 = waterTable[i + 1];
+        if (tempC >= p1.T && tempC <= p2.T) {
+          const frac = (tempC - p1.T) / (p2.T - p1.T);
+          const rho = p1.rho + frac * (p2.rho - p1.rho);
+          const mu = p1.mu + frac * (p2.mu - p1.mu);
+          return { rho, mu, nu: mu / rho };
+        }
+      }
+    }
+
+    // ==================== 3. ESTADO DEL SIMULADOR ====================
+    const state = {
+      temp: 20,       // °C
+      flowLpm: 0.80,  // L/min
+      diamMm: 12.7,   // mm
+      re: 1335,
+      velocity: 0.105,
+      regime: 'laminar'
+    };
+
+    const tempSlider = document.getElementById('tempSlider');
+    const flowSlider = document.getElementById('flowSlider');
+    const diamSlider = document.getElementById('diamSlider');
+
+    function updateSimulation() {
+      state.temp = parseFloat(tempSlider.value);
+      state.flowLpm = parseFloat(flowSlider.value);
+      state.diamMm = parseFloat(diamSlider.value);
+
+      document.getElementById('tempVal').textContent = state.temp.toFixed(0);
+      document.getElementById('flowVal').textContent = state.flowLpm.toFixed(2);
+      document.getElementById('tableTempLabel').textContent = `${state.temp.toFixed(0)} °C`;
+
+      let diamNote = '';
+      if (Math.abs(state.diamMm - 12.7) < 0.05) diamNote = ' (½")';
+      else if (Math.abs(state.diamMm - 19.05) < 0.1) diamNote = ' (¾")';
+      else if (Math.abs(state.diamMm - 25.4) < 0.1) diamNote = ' (1")';
+      document.getElementById('diamVal').innerHTML = `${state.diamMm.toFixed(1)}</span> mm <span class="text-xs font-normal text-slate-400">${diamNote}</span>`;
+
+      const { rho, mu, nu } = getWaterProperties(state.temp);
+      document.getElementById('rhoVal').textContent = rho.toFixed(1);
+      document.getElementById('muVal').textContent = (mu * 1000).toFixed(3) + 'e-3';
+      document.getElementById('nuVal').textContent = (nu * 1e6).toFixed(3) + 'e-6';
+
+      const Q_m3s = (state.flowLpm / 1000) / 60;
+      const D_m = state.diamMm / 1000;
+      const area = Math.PI * Math.pow(D_m / 2, 2);
+      const v = Q_m3s / area;
+      const Re = (rho * v * D_m) / mu;
+
+      state.velocity = v;
+      state.re = Re;
+
+      document.getElementById('velocityTag').textContent = `v = ${v.toFixed(3)} m/s`;
+      document.getElementById('reValueDisplay').textContent = Math.round(Re).toLocaleString('es-MX');
+
+      const headerBadge = document.getElementById('headerBadge');
+      const reResultCard = document.getElementById('reResultCard');
+      const reValueDisplay = document.getElementById('reValueDisplay');
+      const regimeTitle = document.getElementById('regimeTitle');
+      const regimeRangeNote = document.getElementById('regimeRangeNote');
+      const regimeOverlayText = document.getElementById('regimeOverlayText');
+      const livePing = document.getElementById('livePing');
+      const liveDot = document.getElementById('liveDot');
+
+      if (Re < 2000) {
+        state.regime = 'laminar';
+        headerBadge.textContent = 'LAMINAR';
+        headerBadge.className = 'px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-sky-500/15 text-sky-400 border border-sky-400/30 transition-colors';
+        reResultCard.className = 'rounded-xl p-3.5 bg-gradient-to-r from-sky-950/70 via-slate-900 to-slate-900 border border-sky-500/35 flex items-center justify-between transition-all';
+        reValueDisplay.className = 'text-3xl font-extrabold font-mono text-sky-400 tracking-tight';
+        regimeTitle.textContent = 'RÉGIMEN LAMINAR';
+        regimeTitle.className = 'inline-block px-3 py-1 rounded-lg text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40';
+        regimeRangeNote.textContent = 'Re < 2,000';
+        regimeOverlayText.textContent = 'Capas paralelas estables';
+        regimeOverlayText.className = 'px-2 py-0.5 rounded bg-slate-900/85 border border-sky-500/40 text-sky-300';
+        livePing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75';
+        liveDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400';
+      } else if (Re <= 4000) {
+        state.regime = 'transicion';
+        headerBadge.textContent = 'TRANSICIÓN';
+        headerBadge.className = 'px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-amber-500/15 text-amber-400 border border-amber-400/30 transition-colors';
+        reResultCard.className = 'rounded-xl p-3.5 bg-gradient-to-r from-amber-950/70 via-slate-900 to-slate-900 border border-amber-500/35 flex items-center justify-between transition-all';
+        reValueDisplay.className = 'text-3xl font-extrabold font-mono text-amber-400 tracking-tight';
+        regimeTitle.textContent = 'ZONA DE TRANSICIÓN';
+        regimeTitle.className = 'inline-block px-3 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40';
+        regimeRangeNote.textContent = '2,000 ≤ Re ≤ 4,000';
+        regimeOverlayText.textContent = 'Ondulación e inestabilidad';
+        regimeOverlayText.className = 'px-2 py-0.5 rounded bg-slate-900/85 border border-amber-500/40 text-amber-300';
+        livePing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
+        liveDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-400';
+      } else {
+        state.regime = 'turbulento';
+        headerBadge.textContent = 'TURBULENTO';
+        headerBadge.className = 'px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-rose-500/15 text-rose-400 border border-rose-400/30 transition-colors';
+        reResultCard.className = 'rounded-xl p-3.5 bg-gradient-to-r from-rose-950/70 via-slate-900 to-slate-900 border border-rose-500/35 flex items-center justify-between transition-all';
+        reValueDisplay.className = 'text-3xl font-extrabold font-mono text-rose-400 tracking-tight';
+        regimeTitle.textContent = 'RÉGIMEN TURBULENTO';
+        regimeTitle.className = 'inline-block px-3 py-1 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-400/40';
+        regimeRangeNote.textContent = 'Re > 4,000';
+        regimeOverlayText.textContent = 'Vórtices y mezcla total';
+        regimeOverlayText.className = 'px-2 py-0.5 rounded bg-slate-900/85 border border-rose-500/40 text-rose-300';
+        livePing.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75';
+        liveDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-400';
+      }
+    }
+
+    function applyPreset(type) {
+      if (type === 'laminar') {
+        tempSlider.value = 20;
+        flowSlider.value = 0.70;
+        diamSlider.value = 12.7;
+      } else if (type === 'transicion') {
+        tempSlider.value = 22;
+        flowSlider.value = 1.75;
+        diamSlider.value = 12.7;
+      } else if (type === 'turbulento') {
+        tempSlider.value = 25;
+        flowSlider.value = 5.50;
+        diamSlider.value = 12.7;
+      }
       updateSimulation();
-      requestAnimationFrame(renderLoop);
-    });
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', () => applyPreset('laminar'));
+    tempSlider.addEventListener('input', updateSimulation);
+    flowSlider.addEventListener('input', updateSimulation);
+    diamSlider.addEventListener('input', updateSimulation);
+
+    // ==================== 4. ANIMACIÓN DE TUBERÍA Y TINTA ====================
+    const canvas = document.getElementById('flowCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let phase = 0;
+
+    const particles = [];
+    const MAX_PARTICLES = 180;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      width = rect.width;
+      height = rect.height;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    const waterSpecks = Array.from({ length: 28 }, () => ({
+      x: Math.random() * 500,
+      y: Math.random(),
+      len: 6 + Math.random() * 14,
+      speedFactor: 0.6 + Math.random() * 0.6
+    }));
+
+    function spawnInkParticle(nozzleX, centerY, pipeInnerHalf) {
+      const re = state.re;
+      const spreadFactor = re < 2000 ? 0.02 : re <= 4000 ? 0.25 : 0.85;
+      particles.push({
+        x: nozzleX + 2,
+        y: centerY + (Math.random() - 0.5) * 2,
+        vx: 1.5 + Math.min(state.velocity * 14, 7.5),
+        vy: (Math.random() - 0.5) * spreadFactor * 3.5,
+        size: re > 4000 ? 2.2 + Math.random() * 3.5 : 1.8 + Math.random() * 1.5,
+        alpha: 0.85,
+        seed: Math.random() * Math.PI * 2,
+        maxHalf: pipeInnerHalf - 5
+      });
+      if (particles.length > MAX_PARTICLES) {
+        particles.shift();
+      }
+    }
+
+    function animateFlow() {
+      if (!width || !height) resizeCanvas();
+
+      ctx.clearRect(0, 0, width, height);
+
+      const pipeTop = 26;
+      const pipeBottom = height - 28;
+      const pipeHeight = pipeBottom - pipeTop;
+      const centerY = pipeTop + pipeHeight / 2;
+      const nozzleX = 52;
+
+      const waterGrad = ctx.createLinearGradient(0, pipeTop, 0, pipeBottom);
+      waterGrad.addColorStop(0, 'rgba(14, 116, 144, 0.22)');
+      waterGrad.addColorStop(0.5, 'rgba(56, 189, 248, 0.09)');
+      waterGrad.addColorStop(1, 'rgba(14, 116, 144, 0.22)');
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, pipeTop, width, pipeHeight);
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, pipeTop);
+      ctx.lineTo(width, pipeTop);
+      ctx.moveTo(0, pipeBottom);
+      ctx.lineTo(width, pipeBottom);
+      ctx.stroke();
+
+      const visualSpeed = Math.max(0.8, Math.min(state.velocity * 16, 9.5));
+      phase += visualSpeed * 0.06;
+
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.14)';
+      ctx.lineWidth = 1;
+      waterSpecks.forEach(s => {
+        const yNorm = Math.abs(s.y - 0.5) * 2;
+        const profileFactor = state.re < 2000 ? (1 - 0.65 * yNorm * yNorm) : (1 - 0.2 * Math.pow(yNorm, 4));
+        s.x += visualSpeed * s.speedFactor * profileFactor;
+        if (s.x > width + 20) s.x = -20;
+        const py = pipeTop + 8 + s.y * (pipeHeight - 16);
+        ctx.beginPath();
+        ctx.moveTo(s.x, py);
+        ctx.lineTo(s.x + s.len, py);
+        ctx.stroke();
+      });
+
+      const re = state.re;
+      let inkColor = '#38BDF8';
+      let inkGlow = 'rgba(56, 189, 248, 0.65)';
+      if (re >= 2000 && re <= 4000) {
+        inkColor = '#FBBF24';
+        inkGlow = 'rgba(251, 191, 36, 0.55)';
+      } else if (re > 4000) {
+        inkColor = '#FB7185';
+        inkGlow = 'rgba(251, 113, 133, 0.45)';
+      }
+
+      if (re <= 4000) {
+        ctx.save();
+        ctx.strokeStyle = inkColor;
+        ctx.shadowColor = inkGlow;
+        ctx.shadowBlur = re < 2000 ? 8 : 6;
+        ctx.lineWidth = re < 2000 ? 3.2 : 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+
+        for (let x = nozzleX; x <= width; x += 3) {
+          const dist = x - nozzleX;
+          let yOffset = 0;
+
+          if (re < 2000) {
+            yOffset = Math.sin(dist * 0.02 - phase) * 0.6;
+          } else {
+            const transitionRatio = (re - 2000) / 2000;
+            const growth = Math.min(dist / (width * 0.55), 1.3);
+            const amp = (4 + transitionRatio * 18) * growth;
+            yOffset =
+              Math.sin(dist * 0.045 - phase * 1.3) * amp +
+              Math.cos(dist * 0.09 - phase * 2.1) * (amp * 0.35);
+          }
+
+          const clampedY = Math.max(pipeTop + 6, Math.min(pipeBottom - 6, centerY + yOffset));
+          if (x === nozzleX) ctx.moveTo(x, clampedY);
+          else ctx.lineTo(x, clampedY);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (re >= 2400) {
+        const spawnCount = re > 4000 ? 4 : 1;
+        for (let i = 0; i < spawnCount; i++) {
+          spawnInkParticle(nozzleX, centerY, pipeHeight / 2);
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        const dist = p.x - nozzleX;
+        const turbIntensity = re > 4000 ? Math.min((re - 3500) / 6000, 1.4) : 0.25;
+
+        p.x += visualSpeed * (0.85 + Math.random() * 0.3);
+
+        if (dist < 22) {
+          p.y += Math.sin(phase + p.seed) * 0.4;
+        } else {
+          p.vy += (Math.random() - 0.5) * 1.4 * turbIntensity;
+          p.vy *= 0.92;
+          p.y += p.vy + Math.sin(dist * 0.06 - phase + p.seed) * (1.2 * turbIntensity);
+        }
+
+        if (p.y < pipeTop + 5) {
+          p.y = pipeTop + 5;
+          p.vy = Math.abs(p.vy) * 0.7;
+        } else if (p.y > pipeBottom - 5) {
+          p.y = pipeBottom - 5;
+          p.vy = -Math.abs(p.vy) * 0.7;
+        }
+
+        p.alpha -= re > 4000 ? 0.0045 : 0.008;
+
+        if (p.x > width + 10 || p.alpha <= 0.03) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.fillStyle = re > 4000
+          ? `rgba(251, 113, 133, ${p.alpha})`
+          : `rgba(251, 191, 36, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#94A3B8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, centerY - 5);
+      ctx.lineTo(nozzleX - 8, centerY - 5);
+      ctx.lineTo(nozzleX, centerY - 2);
+      ctx.lineTo(nozzleX, centerY + 2);
+      ctx.lineTo(nozzleX - 8, centerY + 5);
+      ctx.lineTo(0, centerY + 5);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = inkColor;
+      ctx.fillRect(0, centerY - 1.5, nozzleX - 2, 3);
+
+      requestAnimationFrame(animateFlow);
+    }
+
+    // ==================== 5. INICIALIZACIÓN ====================
+    updateSimulation();
+    resizeCanvas();
+    animateFlow();
   </script>
 </body>
 </html>
